@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>礼物台 · Gift Stage</title>
+<meta name="description" content="把一封信或三个约定，藏进会翻转的三维卡牌里。无需登录，在线制作，也能下载离线礼物。">
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{--ink:#23384b;--line:#dbdfe1;--gold:#89632b;--song:"Songti SC","STSong",serif;color:var(--ink);background:#fdfcf9;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+body,h1,p,fieldset,legend{margin:0;padding:0}
+[hidden]{display:none!important}
+header,.brand,.buttons,.top,.toggle{display:flex;align-items:center}
+header{gap:26px;min-height:68px;padding:0 3.7vw;border-bottom:1px solid var(--line)}
+.brand{gap:12px;margin-right:auto;font:17px var(--song)}
+.brand span{font:22px Georgia,serif;letter-spacing:.025em}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+a:hover,button:hover{color:var(--gold)}
+button{background:none;padding:0;border:0}
+main{display:grid;grid-template-columns:clamp(375px,35vw,525px) minmax(0,1fr);height:calc(100dvh - 68px)}
+#studio{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.scroll{overflow:auto;padding:clamp(22px,2.1vw,46px) clamp(24px,3.65vw,58px) 28px;scrollbar-width:thin}
+h1,h2,legend{font:500 25px/1.4 var(--song);letter-spacing:.05em}
+.pair,.switch{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;margin-top:16px;color:#545f69;font-size:13px}
+input,textarea{color:var(--ink);background:none;font:16px/1.6 var(--song);display:block;width:100%;padding:6px 0;border:0;border-bottom:1px solid #bcc6cc;border-radius:0;outline-offset:3px}
+input:focus,textarea:focus{border-color:var(--gold);outline:1px solid transparent;box-shadow:0 1px var(--gold)}
+textarea{resize:vertical;min-height:84px}
+fieldset{min-width:0;border:0;margin-top:27px}
+legend{font-size:21px}
+.switch{background:#edf0ef;padding:4px;border-radius:8px;gap:2px;margin:12px 0 7px}
+.switch label{position:relative;text-align:center;cursor:pointer;margin:0;padding:9px 1px;white-space:nowrap}
+.switch input{position:absolute;opacity:0;width:1px}
+.switch label:has(:checked){background:white;border-radius:5px;color:var(--ink);box-shadow:0 1px 5px #28496219}
+.switch label:focus-within{outline:1px solid var(--gold)}
+p{font-size:12px;color:#68737c;line-height:1.7}
+details{border-top:1px solid var(--line);margin-top:15px;padding:14px 0 1px}
+summary{cursor:pointer;display:flex;gap:9px;align-items:center;font:17px var(--song)}
+summary::after{content:'＋';margin-left:auto;color:var(--gold)}
+details[open]>summary::after{content:'−'}
+summary::-webkit-details-marker{display:none}
+summary i{font:15px Georgia;color:var(--gold)}
+.toggle{gap:8px;color:var(--ink);font-size:14px}
+.toggle input{width:17px;height:17px;margin:0;accent-color:#84632c}
+.privacy{margin-top:23px}
+footer{padding:13px clamp(24px,3.65vw,58px) 11px;border-top:1px solid var(--line)}
+#msg:not(:empty){margin-bottom:10px;color:#8d4029;font-size:13px}
+.buttons{gap:10px}
+.buttons button,#copy{min-height:44px;padding:10px 14px;border:1px solid #8595a0;border-radius:24px;flex:1}
+#share,#copy{background:var(--ink);color:white;border-color:var(--ink);flex:2}
+#share:hover,#copy:hover{background:#3a5369}
+#download{display:block;margin:10px auto 0;color:#6a542e;font-size:13px;padding:4px}
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0;background:#edf2f6;border-left:1px solid var(--line)}
+.top{justify-content:space-between;padding:13px 25px;font:15px var(--song);letter-spacing:.08em}
+.top button{padding:2px;font-size:14px}
+iframe{width:100%;border:0;flex:1;min-height:0}
+dialog{background:#fffefa;color:var(--ink);padding:32px;width:min(420px,90vw);border:1px solid #b09d7f;border-radius:12px}
+dialog::backdrop{background:#1d304b66;backdrop-filter:blur(4px)}
+dialog p{margin-bottom:16px;font-size:14px}
+#url{font:13px/1.4 monospace;word-break:break-all;padding:10px;background:#f0f4f6}
+.close{position:absolute;right:15px;top:8px;font-size:24px}
+#copy{display:block;width:100%;margin:20px 0}
+#test{display:block;text-align:center}
+@media(max-width:760px){
+ header{padding:0 14px;min-height:56px;gap:14px;font-size:12px}
+ .brand{font-size:15px;gap:6px}.brand span{font-size:16px}.brand svg{width:22px}
+ main{display:block;height:auto}
+ .scroll{overflow:visible}
+ footer{position:sticky;bottom:0;background:#fdfcf9f9;padding-bottom:max(10px,env(safe-area-inset-bottom));z-index:2}
+ .stage{height:96dvh;border:0}
+ .top{padding:13px 18px}
+}
+@media(max-width:370px){.brand span{display:none}}
+</style></head>
+<body>
+<header><div class="brand"><svg width="32" height="32" viewBox="-24 -24 48 48" aria-hidden="true"><circle r="17" fill="none" stroke="#9a7435" stroke-width="1"/><path fill="#99702c" d="M0 -24 4 -4 23 0 4 4 0 24 -4 4 -23 0 -4 -4Z"/></svg><span>Gift Stage</span>礼物台</div>
+<a href="./card.html" target="_blank" rel="noopener noreferrer" id="example">体验样例 ↗</a><a href="https://github.com/Purson117/gift-stage" target="_blank" rel="noopener noreferrer">GitHub ↗</a></header>
+<main>
+<form id="studio" autocomplete="off">
+<div class="scroll">
+<h1>送给谁？</h1>
+<div class="pair"><label>写给<input id="to" placeholder="对方的昵称"></label><label>落款<input id="from" placeholder="你的名字"></label></div>
+<label>开场第一句<input id="occasion" required></label>
+<fieldset><legend>三张牌，怎么送？</legend>
+<div class="switch"><label><input name="mode" type="radio" value="one">同一封信</label><label><input name="mode" type="radio" value="three" checked>三个不同的约定</label></div>
+<p id="rule">每张都能重抽。你可以让对方挑一个最喜欢的约定。</p>
+<div id="cards"></div>
+</fieldset>
+<details id="more"><summary>暗号与声音</summary>
+<label class="toggle"><input type="checkbox" id="locked">用一个小问题启封</label>
+<div id="lock" hidden><label>给对方的提示<input id="hint" placeholder="第一次一起去的城市？"></label>
+<label>答案<input id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="可以输入中文"></label>
+<p>只加密最后的信件。开场、祝福、署名和提示仍可见。</p></div>
+<label class="toggle"><input id="sound" type="checkbox" checked>开启音乐和音效</label>
+</details>
+<p class="privacy">内容随链接或文件一起分享，拿到链接的人可以转发。请勿填写账号密码、证件或支付信息。</p>
+</div>
+<footer>
+<div id="msg" role="status"></div>
+<div class="buttons"><button type="button" id="preview">预览</button><button id="share" type="submit">生成分享链接</button></div>
+<button type="button" id="download">下载独立礼物 HTML ↓</button>
+</footer></form>
+<section class="stage" id="stage"><div class="top"><span>白金星盘</span><button id="again">重新预览 ↻</button></div>
+<iframe title="礼物预览" id="viewer" allow="autoplay"></iframe>
+</section>
+</main>
+<dialog id="result"><form method="dialog"><button class="close" aria-label="关闭">×</button></form><h2>把这份礼物送出去</h2>
+<p id="tip"></p><textarea id="url" readonly aria-label="分享链接"></textarea>
+<button id="copy">复制链接</button><a id="test" target="_blank" rel="noreferrer noopener">以收礼人身份打开 ↗</a></dialog>
+<script type="application/octet-stream" id="offline"></script>
+<script>(()=>{var d={v:1,occasion:"留给你的周末",to:"小满",from:"阿舟",wishes:["今晚一起看月亮","去海边等第一颗星","把日出装进口袋"],sound:!0,hint:"",letters:[{title:"屋顶放映夜",text:`周五晚八点，带一件外套上楼。
+
+你挑电影，我来搭幕布。爆米花有两种口味，都是你喜欢的。`},{title:"一张去海边的车票",text:`周六下午三点，老地方见。
+
+这趟车不赶时间，我们可以坐到日落。记得带上那台胶片相机。`},{title:"一顿很早的早餐",text:`周日清晨六点，一起去看日出吧。
+
+我会带两杯热咖啡，你只要负责把我叫醒。`}]};function y(e){let n="";for(let r=0;r<e.length;r+=16384)n+=String.fromCharCode(...e.subarray(r,r+16384));return btoa(n).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"")}function w(e){let n=atob(e.replaceAll("-","+").replaceAll("_","/"));return Uint8Array.from(n,(r)=>r.charCodeAt(0))}var v=(e)=>new TextEncoder().encode(JSON.stringify(e));var x=(e)=>y(v(e));async function b(e,n){if(!globalThis.crypto?.subtle)throw Error("context");let r=new TextEncoder().encode(e.trim().normalize("NFC")),o=await crypto.subtle.importKey("raw",r,"PBKDF2",!1,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:n,iterations:600000,hash:"SHA-256"},o,{name:"AES-GCM",length:256},!1,["encrypt","decrypt"])}async function g(e,n){if(!n.trim())return e;let{letters:r,...o}=e,c=crypto.getRandomValues(new Uint8Array(16)),i=crypto.getRandomValues(new Uint8Array(12)),l=await b(n,c),a=await crypto.subtle.encrypt({name:"AES-GCM",iv:i},l,v(r));return{...o,seal:[c,i,new Uint8Array(a)].map(y)}}var t=(e)=>document.querySelector(e),s=t("#studio"),A=t("#viewer"),S=t("#result"),m=t("#offline").textContent,C=["月亮 · Luna","星光 · Stella","太阳 · Solis"],u=(e)=>document.querySelectorAll(".card")[e];for(let e of["to","from","occasion"])t("#"+e).value=d[e];for(let[e,n]of C.entries()){let r=document.createElement("details");r.className="card",r.open=e===0,r.innerHTML="<summary><i>0"+(e+1)+"</i>"+n+"</summary>"+'<label>牌面祝福<input class="wish" required></label>'+'<div class="letter"><label><span class="titleLabel">礼物标题</span><input class="title" required></label>'+'<label>打开后读到的内容<textarea rows="4" required></textarea></label></div>',r.querySelector(".wish").value=d.wishes[e],r.querySelector(".title").value=d.letters[e].title,r.querySelector("textarea").value=d.letters[e].text,t("#cards").append(r)}function k(){let e=s.elements.mode.value==="one";t("#rule").textContent=e?"三张牌可以写不同的祝福，启封后读同一封信。":"每张都能重抽。对方可以挑一个最喜欢的约定。";for(let n=0;n<3;n++){let r=u(n).querySelector(".letter");r.hidden=e&&n>0,r.querySelectorAll("input,textarea").forEach((o)=>o.disabled=r.hidden)}t(".titleLabel").textContent=e?"共用的礼物标题":"礼物标题",t("#lock").hidden=!t("#locked").checked,t("#answer").required=t("#locked").checked,t("#answer").disabled=!t("#locked").checked,t("#msg").textContent=""}s.addEventListener("change",k);k();s.addEventListener("invalid",(e)=>{let n=e.target.closest("details");if(n)n.open=!0},!0);function q(){let e=[],n=[];for(let a=0;a<3;a++)if(n.push(u(a).querySelector(".wish").value.trim()),s.elements.mode.value==="three"||!a)e.push({title:u(a).querySelector(".title").value.trim(),text:u(a).querySelector("textarea").value.trim()});let r=t("#to").value.trim(),o=t("#from").value.trim(),c=t("#occasion").value.trim(),i=t("#locked").checked?t("#hint").value.trim():"",l=t("#locked").checked?t("#answer").value.trim():"";if(t("#locked").checked&&!l)throw Error("请先写下暗号答案。");if(!c||n.some((a)=>!a)||e.some((a)=>!a.title||!a.text))throw Error("请补上开场、牌面祝福和礼物内容。");return g({v:1,to:r,from:o,occasion:c,wishes:n,letters:e,hint:i,sound:t("#sound").checked},l)}var E=m?Promise.resolve(new TextDecoder().decode(w(m))):fetch("./card.html").then((e)=>{if(!e.ok)throw Error();return e.text()}),f='id="payload" type="application/octet-stream">';function L(e,n){if(!e.includes(f))throw Error("模板加载失败，请重新打开页面。");return e.replace(f,f+n)}function T(e,n){let r=URL.createObjectURL(new Blob([e],{type:"text/html;charset=utf-8"})),o=document.createElement("a");o.href=r,o.download=n,o.click(),setTimeout(()=>URL.revokeObjectURL(r),60000)}var h=0;async function p(e){let n=++h;if(!s.reportValidity())return;t("#msg").textContent="正在准备礼物…";try{let[r,o]=await Promise.all([q(),E]);if(n!==h)return;let c=x(r),i=L(o,c);if(e==="save")T(i,"gift.html");else if(e==="share"){let l=new URL("./card.html",location.href);l.hash=c,t("#url").value=l.href,t("#test").href=l.href,t("#copy").textContent="复制链接",t("#tip").textContent=(r.seal?"记得把提示留给对方，答案不在链接里。":"持有链接的人都能阅读礼物。")+"请先试开一次。长链接如被截断，可改发下载的 HTML 文件。",S.showModal()}else if(A.srcdoc=i,e==="preview"&&matchMedia("(max-width:760px)").matches)t("#stage").scrollIntoView({block:"start"});t("#msg").textContent=""}catch(r){if(n===h)t("#msg").textContent=r.message==="context"?"暗号功能需要 HTTPS 或支持本地加密的浏览器。":r.message||"加载失败，请刷新后再试。"}}s.oninput=()=>{++h,t("#msg").textContent="修改后点「预览」，从开场体验新版。"};s.onsubmit=(e)=>{e.preventDefault(),p(t("#share").hidden?"preview":"share")};t("#preview").onclick=t("#again").onclick=()=>p("preview");t("#download").onclick=()=>p("save");t("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(t("#url").value),t("#copy").textContent="已复制"}catch{t("#url").select(),t("#copy").textContent="请手动复制已选中的链接"}};if(m||location.protocol==="file:")t("#share").hidden=!0,t("#example").hidden=!0,t("#download").textContent="保存可直接打开的礼物 HTML ↓";p("initial");})();
+</script>
+</body></html>

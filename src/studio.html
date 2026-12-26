@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>礼物台 · Gift Stage</title>
+<meta name="description" content="把一封信或三个约定，藏进会翻转的三维卡牌里。无需登录，在线制作，也能下载离线礼物。">
+<link rel="icon" href="data:,">
+<style>{{STYLE}}</style></head>
+<body>
+<header><div class="brand"><svg width="32" height="32" viewBox="-24 -24 48 48" aria-hidden="true"><circle r="17" fill="none" stroke="#9a7435" stroke-width="1"/><path fill="#99702c" d="M0 -24 4 -4 23 0 4 4 0 24 -4 4 -23 0 -4 -4Z"/></svg><span>Gift Stage</span>礼物台</div>
+<a href="./card.html" target="_blank" rel="noopener noreferrer" id="example">体验样例 ↗</a><a href="https://github.com/Purson117/gift-stage" target="_blank" rel="noopener noreferrer">GitHub ↗</a></header>
+<main>
+<form id="studio" autocomplete="off">
+<div class="scroll">
+<h1>送给谁？</h1>
+<div class="pair"><label>写给<input id="to" placeholder="对方的昵称"></label><label>落款<input id="from" placeholder="你的名字"></label></div>
+<label>开场第一句<input id="occasion" required></label>
+<fieldset><legend>三张牌，怎么送？</legend>
+<div class="switch"><label><input name="mode" type="radio" value="one">同一封信</label><label><input name="mode" type="radio" value="three" checked>三个不同的约定</label></div>
+<p id="rule">每张都能重抽。你可以让对方挑一个最喜欢的约定。</p>
+<div id="cards"></div>
+</fieldset>
+<details id="more"><summary>暗号与声音</summary>
+<label class="toggle"><input type="checkbox" id="locked">用一个小问题启封</label>
+<div id="lock" hidden><label>给对方的提示<input id="hint" placeholder="第一次一起去的城市？"></label>
+<label>答案<input id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="可以输入中文"></label>
+<p>只加密最后的信件。开场、祝福、署名和提示仍可见。</p></div>
+<label class="toggle"><input id="sound" type="checkbox" checked>开启音乐和音效</label>
+</details>
+<p class="privacy">内容随链接或文件一起分享，拿到链接的人可以转发。请勿填写账号密码、证件或支付信息。</p>
+</div>
+<footer>
+<div id="msg" role="status"></div>
+<div class="buttons"><button type="button" id="preview">预览</button><button id="share" type="submit">生成分享链接</button></div>
+<button type="button" id="download">下载独立礼物 HTML ↓</button>
+</footer></form>
+<section class="stage" id="stage"><div class="top"><span>白金星盘</span><button id="again">重新预览 ↻</button></div>
+<iframe title="礼物预览" id="viewer" allow="autoplay"></iframe>
+</section>
+</main>
+<dialog id="result"><form method="dialog"><button class="close" aria-label="关闭">×</button></form><h2>把这份礼物送出去</h2>
+<p id="tip"></p><textarea id="url" readonly aria-label="分享链接"></textarea>
+<button id="copy">复制链接</button><a id="test" target="_blank" rel="noreferrer noopener">以收礼人身份打开 ↗</a></dialog>
+<script type="application/octet-stream" id="offline">{{OFFLINE}}</script>
+<script>{{STUDIO}}</script>
+</body></html>
