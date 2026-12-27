@@ -62,4 +62,4 @@ dialog p{margin-bottom:16px;font-size:14px}
  .stage{height:96dvh;border:0}
  .top{padding:13px 18px}
 }
-@media(max-width:370px){.brand span{display:none}}
+@media(max-width:520px){.brand span{display:none}}

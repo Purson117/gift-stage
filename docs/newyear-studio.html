@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>跨年礼物机 · Gift Stage 礼物台</title>
+<meta name="description" content="在三座会翻页的城市里写下一场约会，送出一张双面新年邀请券。">
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{--ink:#23384b;--line:#dbdfe1;--gold:#89632b;--song:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;--gutter:clamp(24px,3.65vw,58px);color:var(--ink);background:#fdfcf9;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+body,h1,p,fieldset,legend{margin:0;padding:0}
+.mobile,[hidden]{display:none!important}
+header,.brand,.buttons,.top,.heading{display:flex;align-items:center}
+header{gap:26px;min-height:68px;padding:0 3.7vw;border-bottom:1px solid var(--line)}
+.brand{gap:12px;margin-right:auto;font:17px var(--song)}
+.brand span{font:22px Georgia,serif;letter-spacing:.025em}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+a:hover,button:hover{color:var(--gold)}
+button{background:none;padding:0;border:0}
+main{display:grid;grid-template-columns:clamp(375px,35vw,525px) minmax(0,1fr);height:calc(100dvh - 68px)}
+#studio{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.scroll{overflow:auto;padding:clamp(22px,2.1vw,46px) var(--gutter) 28px;scrollbar-width:thin}
+.heading{justify-content:space-between}
+.heading a{color:var(--gold)}
+h1,h2,legend{font:500 25px/1.4 var(--song);letter-spacing:.05em}
+.pair,.switch{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+label{display:block;min-width:0;margin-top:16px;color:#545f69;font-size:13px}
+input,textarea{color:var(--ink);background:none;font:16px/1.6 var(--song);display:block;width:100%;min-width:0;padding:6px 0;border:0;border-bottom:1px solid #bcc6cc;border-radius:0;outline-offset:3px}
+input:focus,textarea:focus{border-color:var(--gold);outline:1px solid transparent;box-shadow:0 1px var(--gold)}
+input[type=date],input[type=time]{height:39px}
+input::-webkit-date-and-time-value{text-align:left}
+textarea{resize:vertical;min-height:84px}
+fieldset{min-width:0;border:0;margin-top:24px}
+legend{font-size:20px}
+legend i{font:italic 16px Georgia;color:var(--gold);margin-right:10px}
+.switch{grid-template-columns:repeat(3,1fr);background:#edf0ef;padding:4px;border-radius:8px;gap:2px;margin:12px 0 7px}
+.switch label{position:relative;text-align:center;cursor:pointer;margin:0;padding:9px 1px;white-space:nowrap}
+.switch input{position:absolute;opacity:0;width:1px}
+.switch label:has(:checked){background:white;border-radius:5px;color:var(--ink);box-shadow:0 1px 5px #28496219}
+.switch label:focus-within{outline:1px solid var(--gold)}
+.place{display:grid;grid-template-columns:58px 1fr;align-items:center;margin-top:7px}
+.place:focus-within{color:var(--gold)}
+p{font-size:12px;color:#616e78;line-height:1.7}
+legend+p,input+p{margin-top:8px}
+.privacy{margin-top:22px;padding-top:15px;border-top:1px solid var(--line)}
+footer{padding:13px var(--gutter) 11px;border-top:1px solid var(--line)}
+#msg:not(:empty){margin-bottom:10px;color:#8d4029;font-size:13px}
+.buttons{gap:10px}
+.buttons button,#copy{min-height:44px;padding:10px;border:1px solid #8595a0;border-radius:24px;flex:1}
+#share,#copy{background:var(--ink);color:white;border-color:var(--ink);flex:1.55}
+#share:hover,#copy:hover{background:#3a5369}
+#download{display:block;margin:10px auto 0;color:#6a542e;font-size:13px;padding:4px}
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0;background:#f2f4f4;border-left:1px solid var(--line)}
+.top{gap:20px;padding:13px 25px;font:15px var(--song);letter-spacing:.05em;flex-wrap:wrap}
+.top span{margin-right:auto}
+.top button{padding:2px;font-size:14px}
+iframe{width:100%;border:0;flex:1;min-height:0}
+.paper{
+  display:grid;place-content:center;grid-template-columns:min(81%,min(82dvh - 132px,685px));gap:clamp(16px,3dvh,40px);flex:1;
+  background:radial-gradient(ellipse at 30% 4%,#45709270,transparent 58%),
+    radial-gradient(ellipse at 92% 104%,#98605650,transparent 50%),
+    linear-gradient(150deg,#1a3651,#12263e 56%,#121c30);
+}
+.paper svg{width:100%;display:block;font-family:var(--song);filter:drop-shadow(3px 14px 15px #030c1b62);color:#aa6b2c}
+dialog{background:#fffefa;color:var(--ink);padding:32px;width:min(420px,90vw);border:1px solid #b09d7f;border-radius:12px}
+dialog::backdrop{background:#1d304b66;backdrop-filter:blur(4px)}
+dialog p{margin-bottom:16px;font-size:14px}
+#url{font:13px/1.4 monospace;word-break:break-all;padding:10px;background:#f0f4f6}
+.close{position:absolute;right:15px;top:8px;font-size:24px}
+#copy{display:block;width:100%;margin:20px 0}
+#test{display:block;text-align:center}
+@media(max-width:760px),(max-height:490px){
+ .mobile{display:inline!important}
+ header{padding:0 14px;min-height:56px;gap:14px;font-size:12px}
+ .brand{font-size:15px;gap:6px}.brand span{font-size:16px}.brand svg{width:22px}
+ main{display:block;height:auto}
+ .scroll{overflow:visible}
+ footer{position:sticky;bottom:0;background:#fdfcf9f9;padding-bottom:max(10px,env(safe-area-inset-bottom));z-index:2}
+ .stage{border:0}
+ .top{padding:13px 16px;gap:12px;font-size:14px}
+ .paper{grid-template-columns:min(94%,600px);padding:8vw 0}
+ iframe{flex:none;height:calc(95dvh - 48px)}
+}
+@media(max-width:370px){.brand span{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="32" height="32" viewBox="-24 -24 48 48" aria-hidden="true"><circle r="17" fill="none" stroke="#9a7435"/><path fill="#99702c" d="M0 -24 4 -4 23 0 4 4 0 24 -4 4 -23 0 -4 -4Z"/></svg><span>Gift Stage</span>礼物台</div>
+  <a id="tarot" href="./index.html">塔罗礼物</a>
+  <a id="example" href="./newyear.html" target="_blank" rel="noopener noreferrer">体验样例 ↗</a>
+</header>
+<main>
+  <form id="studio" autocomplete="off">
+    <div class="scroll">
+      <div class="heading"><h1>跨年礼物机</h1><a class="mobile" href="#stage">看票面 ↓</a></div>
+      <fieldset>
+        <legend>先打开哪座城？</legend>
+        <div class="switch">
+          <label><input type="radio" name="city" value="2">雪港</label>
+          <label><input type="radio" name="city" value="1">上海</label>
+          <label><input type="radio" name="city" value="0">幻想城</label>
+        </div>
+        <p>收礼人可以翻页换城，每座城都有自己的见面地点。</p>
+      </fieldset>
+      <fieldset>
+        <legend><i>01</i>正面 · 一场约定</legend>
+        <label>邀请标题<input id="title" required></label>
+        <div class="pair">
+          <label>日期<input id="date" type="date" required></label>
+          <label>时间（北京时间）<input id="time" type="time" required></label>
+        </div>
+        <label>捎一句话<input id="note" required></label>
+      </fieldset>
+      <fieldset>
+        <legend><i>02</i>背面 · 在哪里见？</legend>
+        <p>填地点即可，票上会自动加一个「见」字。</p>
+        <label class="place">雪港<input id="bridge2" required></label>
+        <label class="place">上海<input id="bridge1" required></label>
+        <label class="place">幻想城<input id="bridge0" required></label>
+        <label>留给对方的短笺<input id="line0" required aria-label="短笺第一行" placeholder="第一行"></label>
+        <input id="line1" required aria-label="短笺第二行" placeholder="第二行">
+        <input id="line2" required aria-label="短笺第三行" placeholder="第三行">
+        <p>三座城共用这三行字。短句在手机上更好读。</p>
+      </fieldset>
+      <p class="privacy">链接和文件都含有未加密的票面内容。收到的人可以查看和转发，请勿填写私密信息。</p>
+    </div>
+    <footer>
+      <div id="msg" role="status"></div>
+      <div class="buttons">
+        <button type="button" id="preview">全程预览</button>
+        <button type="submit" id="share">生成分享链接</button>
+      </div>
+      <button type="button" id="download">下载独立礼物 HTML ↓</button>
+    </footer>
+  </form>
+  <section class="stage" id="stage" aria-label="礼物预览">
+    <div class="top">
+      <span id="caption"></span>
+      <button id="proof" hidden>查看票面</button>
+      <button id="again" hidden>重新预览 ↻</button>
+      <a class="mobile" href="#studio">继续编辑 ↑</a>
+    </div>
+    <div class="paper" id="tickets">
+      <svg viewBox="0 0 660 301" aria-label="邀请券正面" role="img">
+        <defs>
+          <linearGradient id="cream" x2="100%" y2="35%">
+            <stop stop-color="#ecd5af"/><stop offset=".38" stop-color="#fff4dd"/>
+            <stop offset=".65" stop-color="#fff9e9"/><stop offset="1" stop-color="#f1dbb7"/>
+          </linearGradient>
+          <path id="foil" d="M23 9H637L651 23V278L637 292H23L9 278V23Z M25 15H635L645 25V276L635 286H25L15 276V25Z" fill="none"/>
+          <path id="star" d="M0 -7 1.6 -1.6 7 0 1.6 1.6 0 7 -1.6 1.6 -7 0 -1.6 -1.6Z"/>
+          <g id="city2">
+            <path d="M-39 0V-18L-34-25 -29-18V-10L-24-18 -19-10V0M39 0V-12L34-19 29-12V-19L24-27 19-19V0"/>
+            <g stroke="currentColor" fill="none"><circle cy="-17" r="14"/><path d="M-9 0 0-17 9 0M0-31V-3M-14-17H14M-10-27 10-7M10-27 -10-7"/><circle cy="-17" r="16" stroke-width="2" stroke-dasharray="2 6.38"/></g>
+          </g>
+          <g id="city1">
+            <path d="M-42 0V-9H-37V-24H-31V-10H-25V-16H-20V0M-1 0V-14H4V-20H10V-9H14V-28H20V-10H25V-19H31V-13H37V-7H42V0"/>
+            <path d="M-18 0-12-26 -6 0M-12 0V-37" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="-12" cy="-22" r="4"/><circle cx="-12" cy="-10" r="5"/>
+          </g>
+          <g id="city0">
+            <path d="M-40 0V-12L-35-17 -30-12V0M-28 0V-8L-24-14 -20-8V0M-18 0V-14A10 10 0 0 1 2-14V0M4 0V-10L9-16 14-10V0M16 0V-22L21-34 26-22V0M28 0V-12L33-17 38-12V0"/>
+            <path stroke="currentColor" d="M-8-29V-20"/>
+          </g>
+        </defs>
+        <rect width="660" height="301" fill="url(#cream)"/>
+        <use href="#foil" stroke="#b97c34"/>
+        <g fill="#aa6b2c" text-anchor="middle">
+          <path d="M72 21V280M588 21V280" stroke="#bb8a49" stroke-dasharray="2 4"/>
+          <use href="#star" x="72" y="38"/><use href="#star" x="72" y="264"/>
+          <use href="#star" x="588" y="38"/><use href="#star" x="588" y="264"/>
+          <text x="44" y="109" font-size="18">01</text><text x="616" y="109" font-size="18">02</text>
+          <use href="#star" x="44" y="199"/><use href="#star" x="616" y="199"/>
+          <path d="M184 47H249M411 47H476M287 269H373" stroke="currentColor"/>
+          <use href="#star" x="249" y="47"/><use href="#star" x="411" y="47"/>
+          <text x="330" y="54" font-size="19" letter-spacing="5" fill="#824536">双人邀请券</text>
+          <text x="330" y="119" id="faceTitle" font-size="50" font-weight="600" letter-spacing="4" fill="#631c24"/>
+          <text x="330" y="174" id="faceTime" font-size="29" letter-spacing="1" fill="#192947"/>
+          <text x="330" y="218" id="faceNote" font-size="28" letter-spacing="1" fill="#552c28"/>
+          <g stroke="#b17a40" stroke-width=".9" fill="none">
+            <path id="wave" d="M121 261C186 276 224 249 277 263M121 265C186 278 224 253 277 267M121 269C186 280 224 257 277 271"/>
+            <use href="#wave" transform="translate(660) scale(-1 1)"/>
+          </g>
+          <use id="frontCity" x="330" y="267" color="#aa6b2c"/>
+        </g>
+      </svg>
+      <svg viewBox="0 0 660 301" aria-label="邀请券背面" role="img">
+        <defs>
+          <linearGradient id="dusk"><stop stop-color="#0c1e38"/><stop offset=".6" stop-color="#102e4e"/><stop offset="1" stop-color="#24476a"/></linearGradient>
+          <radialGradient id="sunset"><stop stop-color="#ffbd79"/><stop offset=".36" stop-color="#d48165"/><stop offset="1" stop-color="#814e65" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glow"><stop stop-color="#fff7b9"/><stop offset=".2" stop-color="#ffcb66" stop-opacity=".85"/><stop offset="1" stop-color="#ff9e46" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="660" height="301" fill="url(#dusk)"/>
+        <g fill="#ffdc99">
+          <circle cx="583" cy="195" r="183" fill="url(#sunset)"/>
+          <use href="#star" x="459" y="52"/><use href="#star" x="587" y="74"/>
+          <path d="M426 87h2M575 112h2M528 48h2M541 67h1M563 42h2M623 49h1M609 91h2M474 129h1M445 138h2M597 34h1M629 120h1" stroke="#fff3ce" stroke-width="2"/>
+          <use id="backCity" transform="translate(580 192) scale(1.32)" color="#304260" fill="#304260"/>
+          <path d="M432 193H660M562 199H618M545 205H604M532 211H602M589 221H629M566 229H610M576 236H625M568 240H611M535 249H593M585 252H618M550 259H615M574 268H605M590 273H631" stroke="#ffcc83" fill="none"/>
+          <path d="M389 213 660 188V223Q551 191 538 295H494Q483 209 389 248" fill="#112942"/>
+          <path d="M389 213 660 188M389 196 660 171M538 295Q551 191 660 223M541 295Q554 194 660 226M398 195v17M414 194v17M430 192v17M446 191v17M462 189v17M478 188v17M494 186v17M510 185v17M526 184v17M542 182v17M558 181v17M574 179v17M590 177v17M606 176v17M622 174v17M638 173v17" fill="none" stroke="#daab65"/>
+          <circle cx="510" cy="89" r="78" fill="url(#glow)"/>
+          <path d="M507 105H513V186H516V200H504V186H507ZM492 79 510 62 528 79Z" fill="#182841"/>
+          <path d="M496 79H524L518 105H502Z" stroke="#192947" stroke-width="2" fill="#fffbce"/>
+          <path d="M505 79 507 105M515 79 513 105" stroke="#a0652a"/>
+          <path d="M492 79H528M509 108V186M504 109H516M504 113H516M504 187H516M504 190H516" stroke="#ffdc99"/>
+          <circle cx="510" cy="62" r="2.7"/>
+          <path d="M50 100H357" stroke="#ffde97" opacity=".5"/><use href="#star" x="357" y="100"/>
+          <text id="meeting" x="49" y="77" font-size="37" letter-spacing="2" font-weight="600"/>
+        </g>
+        <g font-size="28" fill="#fff3d9">
+          <text id="back0" x="50" y="149"/><text id="back1" x="50" y="198"/><text id="back2" x="50" y="247"/>
+        </g>
+        <use href="#foil" stroke="#ffdc99"/>
+      </svg>
+    </div>
+    <iframe title="礼物预览" id="viewer" allow="autoplay" hidden></iframe>
+  </section>
+</main>
+<dialog id="result">
+  <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+  <h2>送出这份邀请</h2>
+  <p>拿到链接的人都能读到完整内容，也可以转发。建议先试开一次，链接太长时可改发下载的 HTML 文件。</p>
+  <textarea id="url" readonly aria-label="分享链接"></textarea>
+  <button id="copy">复制链接</button>
+  <a id="test" target="_blank" rel="noreferrer noopener">以收礼人身份打开 ↗</a>
+</dialog>
+<script id="offline" type="application/octet-stream"></script>
+<script>(()=>{var N={city:2,title:"新年第一场日出",date:"2027-01-01",time:"06:00",note:"你戴好围巾，我带两杯热咖啡。",bridges:["月桥南端","外白渡桥南端","雪港栈桥东侧"],lines:["六点，我在第一盏灯下等你。","晚了就说一声，别赶。","要是阴天，就去吃碗热面。"]};function M(A){let{city:u,title:D,date:S,time:E,note:Z,bridges:z,lines:O}=A,C=(b)=>typeof b==="string"&&b.trim()&&!/[\r\n\0]/.test(b),s=(b)=>Array.isArray(b)&&b.length===3&&b.every(C);if(![0,1,2].includes(u)||![D,S,E,Z].every(C)||!s(z)||!s(O))throw Error("请补全邀请券上的文字和三处约会地点。");if(!/^\d{4}-\d\d-\d\d$/.test(S)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(E)||!Number.isFinite(Date.parse(S))||new Date(S).toISOString().slice(0,10)!==S)throw Error("请检查日期和时间。");return{city:u,title:D,date:S,time:E,note:Z,bridges:z,lines:O}}function B(A){let u=new TextEncoder().encode(JSON.stringify(M(A))),D="";for(let S=0;S<u.length;S+=16384)D+=String.fromCharCode(...u.subarray(S,S+16384));return btoa(D).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"")}var r=(A)=>document.getElementById(A),g=r("studio"),I=r("viewer"),j=r("offline").textContent.trim(),H=!!j||location.protocol==="file:",J=["幻想城","上海","雪港"],G="@@WINTER_PAYLOAD@@",x=0,U;for(let A of["title","date","time","note"])r(A).value=N[A];g.elements.city.value=String(N.city);J.forEach((A,u)=>{r("bridge"+u).value=N.bridges[u],r("line"+u).value=N.lines[u]});if(H)r("share").hidden=!0,r("example").hidden=!0,r("tarot").href="./Gift-Stage.html",r("download").textContent="保存可直接打开的礼物 HTML ↓";function K(){return{city:Number(g.elements.city.value),title:r("title").value.trim(),date:r("date").value,time:r("time").value,note:r("note").value.trim(),bridges:J.map((A,u)=>r("bridge"+u).value.trim()),lines:J.map((A,u)=>r("line"+u).value.trim())}}function _(A,u,D){let S=r(A);if(S.textContent=u,S.removeAttribute("textLength"),S.getComputedTextLength()>D)S.setAttribute("lengthAdjust","spacingAndGlyphs"),S.setAttribute("textLength",D)}function F(){if(!I.hidden)return;let A=K(),u=J.findIndex((O,C)=>document.activeElement===r("bridge"+C)),D=u<0?A.city:u,[S,E,Z]=A.date.split("-"),z=A.date?S+" 年 "+Number(E)+" 月 "+Number(Z)+" 日":"";r("caption").textContent="票面预览 · "+J[D];for(let O of["frontCity","backCity"])r(O).setAttribute("href","#city"+D);_("faceTitle",A.title,466),_("faceTime",z+"　"+A.time,466),_("faceNote",A.note,466),_("meeting",A.bridges[D]?A.bridges[D]+"见":"",397),A.lines.forEach((O,C)=>_("back"+C,O,381))}function L(){I.hidden=!0,I.removeAttribute("srcdoc"),r("proof").hidden=r("again").hidden=!0,r("tickets").hidden=!1,F()}async function P(){if(j){let u=atob(j),D=new Uint8Array(u.length);for(let S=0;S<u.length;S++)D[S]=u.charCodeAt(S);return new TextDecoder().decode(D)}let A=await fetch("./newyear.html");if(!A.ok)throw Error();return A.text()}async function Q(A){try{U??=P();let u=await U;if(!u.includes(G))throw Error();return u.replace(G,A)}catch{throw U=void 0,Error("礼物加载失败。请重试，或使用完整的离线制作页。")}}function R(A){let u=document.createElement("a");u.href=URL.createObjectURL(new Blob([A],{type:"text/html;charset=utf-8"})),u.download="newyear-gift.html",document.body.append(u),u.click(),u.remove(),setTimeout(()=>URL.revokeObjectURL(u.href),60000)}function V(A){let u=new URL("./newyear.html",location.href);u.hash="ny1="+A,r("url").value=u.href,r("test").href=u.href,r("copy").textContent="复制链接",r("result").showModal()}async function q(A){let u=++x;if(r("msg").textContent="",!g.reportValidity())return;let D=K();if(!D.title||D.bridges.some((S)=>!S)){r("msg").textContent="请写好邀请标题和三座城的见面地点。";return}try{let S=B(D);if(A==="share")return V(S);r("msg").textContent="正在准备礼物…";let E=await Q(S);if(u!==x)return;if(r("msg").textContent="",A==="download")return R(E);if(r("tickets").hidden=!0,r("caption").textContent="全程预览",r("proof").hidden=r("again").hidden=I.hidden=!1,I.srcdoc=E,matchMedia("(max-width:760px),(max-height:490px)").matches)r("stage").scrollIntoView({block:"start"})}catch(S){if(u===x)r("msg").textContent=S.message||"无法制作礼物，请重试。"}}g.addEventListener("input",()=>{++x,r("msg").textContent="",L()});g.addEventListener("focusin",F);g.addEventListener("focusout",()=>requestAnimationFrame(F));g.addEventListener("submit",(A)=>{A.preventDefault(),q(H?"preview":"share")});r("preview").onclick=r("again").onclick=()=>q("preview");r("download").onclick=()=>q("download");r("proof").onclick=()=>{++x,r("msg").textContent="",L()};r("copy").onclick=async()=>{try{await navigator.clipboard.writeText(r("url").value),r("copy").textContent="已复制"}catch{r("url").focus(),r("url").select(),r("copy").textContent="请手动复制已选中的链接"}};F();})();
+</script>
+</body>
+</html>

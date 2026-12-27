@@ -18,10 +18,11 @@ let card=text('src/card.html');
 for(const [k,v] of Object.entries({PAYLOAD:'',PLAYER:'/*\n'+licenses+'\n*/\n'+await bundle('player'),STYLES:text('src/card.css'),FONT:b64('assets/cinzel.woff2'),MODEL:b64('assets/altar.glb')}))card=inject(card,k,v);
 const studio=inject(inject(text('src/studio.html'),'STYLE',text('src/studio.css')),'STUDIO',await bundle('studio'));
 writeFileSync('docs/card.html',card);
-writeFileSync('docs/index.html',inject(studio,'OFFLINE',''));
+writeFileSync('docs/index.html',inject(inject(studio,'WINTER','./newyear-studio.html'),'OFFLINE',''));
 writeFileSync('docs/.nojekyll','');
 if(process.argv.includes('--offline')){
   mkdirSync('out',{recursive:true});
-  writeFileSync('out/Gift-Stage.html',inject(studio,'OFFLINE',Buffer.from(card).toString('base64')));
+  writeFileSync('out/Gift-Stage.html',inject(inject(studio,'WINTER','./New-Year-Studio.html'),'OFFLINE',Buffer.from(card).toString('base64')));
 }
 console.log('Built Gift Stage');
+await import('./build-winter.mjs');
